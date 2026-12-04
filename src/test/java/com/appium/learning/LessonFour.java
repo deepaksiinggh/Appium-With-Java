@@ -32,15 +32,45 @@ public class LessonFour {
         }
         By settingTitle = By.id("com.android.settings:id/toolbar_title");
         System.out.println(driver.findElement(settingTitle).getText());
-        By findElementofWIFI = By.id("android:id/title");
+       By findElementofWIFI = By.xpath(
+    "//android.widget.TextView[@text='Wi-Fi']"
+);
         WebElement wifi = driver.findElement(findElementofWIFI);
+
+        System.out.println("Text: " + wifi.getText());
+
+        System.out.println("Displayed: " + wifi.isDisplayed());
+
+        System.out.println("Enabled: " + wifi.isEnabled());
         Thread.sleep(3000);
         wifi.click();
         System.out.println("Wi-Fi clicked successfully!");
         Thread.sleep(3000);
         System.out.println(driver.findElement(findElementofWIFI).getSize());
+        driver.navigate().back();
+         Thread.sleep(2000);
+        By bluetooth = By.xpath(
+    "//android.widget.TextView[@text='Bluetooth']"
+);
+        WebElement bt = driver.findElement(bluetooth);
+       
+        System.out.println(bt.isDisplayed());
+        System.out.println(bt.isDisplayed());
+         bt.click();
+        driver.navigate().back();
+
+        By settingSearch = By.id("com.android.settings:id/search_src_text");
+        WebElement settingSer = driver.findElement(settingSearch);
+        settingSer.click();
+        settingSer.sendKeys("devloper mode");
+
+        Thread.sleep(3000);
+        settingSer.clear();
+        Thread.sleep(3000);
         driver.terminateApp("com.android.settings");
+        driver.navigate().back();
 
 
     }
 }
+
